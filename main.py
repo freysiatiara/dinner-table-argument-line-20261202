@@ -14,6 +14,10 @@ SENTENCE = (
 
 
 def main():
+    if not SENTENCE or not SENTENCE.strip():
+        raise ValueError("sentence must be non-empty")
+    if len(SENTENCE) > 180:
+        raise ValueError("sentence must be at most 180 characters")
     output_path = os.environ.get("ENTRY_OUTPUT") or "/output/entry.txt"
     with open(output_path, "w", encoding="utf-8") as handle:
         handle.write(SENTENCE + "\n")
